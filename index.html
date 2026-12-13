@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>برنامه‌ریز من ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --bg:#0b1026;--card:rgba(255,255,255,.09);--card2:rgba(255,255,255,.13);
+ --txt:#fff;--mut:#b9c2e8;--acc:#7c5cff;--acc2:#00d4ff;--pink:#ff5ca8;
+ --green:#2ee6a8;--orange:#ffb020;--red:#ff5c6c;--r:22px;
+}
+html,body{margin:0;padding:0}
+body{
+ font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;color:var(--txt);min-height:100vh;
+ background:linear-gradient(135deg,#0b1026,#1b1040 40%,#062a3a 75%,#0b1026);
+ background-size:300% 300%;animation:bgmove 18s ease infinite;overflow-x:hidden;
+}
+@keyframes bgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:0;animation:float 9s ease-in-out infinite}
+.b1{width:340px;height:340px;background:#7c5cff;top:-90px;right:-70px}
+.b2{width:300px;height:300px;background:#00d4ff;bottom:-80px;left:-60px;animation-delay:-3s}
+.b3{width:220px;height:220px;background:#ff5ca8;top:45%;left:55%;animation-delay:-6s;opacity:.35}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.07)}}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:20px 16px 90px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(28px,6vw,44px);font-weight:900;
+ background:linear-gradient(90deg,#fff,#9be7ff,#c9b8ff,#ffb3d9);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin-top:4px;font-size:15px}
+.iconbtn{background:var(--card);border:1px solid rgba(255,255,255,.18);color:#fff;
+ width:52px;height:52px;border-radius:16px;font-size:24px;cursor:pointer;backdrop-filter:blur(12px);
+ transition:.2s}
+.iconbtn:hover{transform:translateY(-2px) scale(1.05);background:var(--card2)}
+.iconbtn:active{transform:scale(.94)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:18px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.16);border-radius:var(--r);
+ padding:20px;backdrop-filter:blur(16px);box-shadow:0 18px 45px rgba(0,0,0,.35)}
+.card h2{margin:0 0 14px;font-size:20px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{text-align:center;padding:16px 8px}
+.stat .n{font-size:32px;font-weight:900;line-height:1}
+.stat .l{color:var(--mut);font-size:13px;margin-top:6px}
+.ringbox{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:118px;height:118px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:26px;font-weight:900}
+.bar{height:14px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+ background:linear-gradient(90deg,var(--acc),var(--acc2),var(--green));transition:width .6s cubic-bezier(.2,.9,.3,1.2)}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px;font-weight:600}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);
+ background:rgba(10,14,40,.55);color:#fff;font-family:inherit;font-size:16px;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(0,212,255,.25)}
+select option{color:#111}
+textarea{resize:vertical;min-height:64px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;border-radius:16px;
+ padding:15px 20px;font-size:17px;color:#fff;transition:.2s;width:100%;margin-top:16px;
+ background:linear-gradient(90deg,var(--acc),var(--pink));box-shadow:0 12px 28px rgba(124,92,255,.45)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.12);box-shadow:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.toolbar input{flex:2;min-width:180px}
+.toolbar select{flex:1;min-width:140px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.tab{border:1px solid rgba(255,255,255,.2);background:var(--card);color:#fff;cursor:pointer;
+ padding:10px 18px;border-radius:99px;font-family:inherit;font-weight:700;font-size:15px;transition:.2s}
+.tab.on{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;
+ box-shadow:0 8px 22px rgba(0,212,255,.35)}
+.tab:active{transform:scale(.95)}
+.group{margin-top:20px}
+.group h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+.group h3 .cnt{background:rgba(255,255,255,.15);border-radius:99px;padding:2px 11px;font-size:13px}
+.task{display:flex;gap:12px;align-items:flex-start;background:var(--card);
+ border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;margin-bottom:10px;
+ backdrop-filter:blur(12px);animation:pop .35s cubic-bezier(.2,.9,.3,1.3);transition:.2s}
+.task:hover{background:var(--card2);transform:translateY(-1px)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.task.done{opacity:.55}
+.task.done .t{text-decoration:line-through}
+.check{flex:0 0 auto;width:30px;height:30px;border-radius:10px;border:2px solid rgba(255,255,255,.45);
+ background:transparent;cursor:pointer;color:#fff;font-size:18px;line-height:1;transition:.2s;margin-top:2px}
+.check.on{background:linear-gradient(135deg,var(--green),var(--acc2));border-color:transparent}
+.check:active{transform:scale(.85)}
+.tbody{flex:1;min-width:0}
+.t{font-weight:800;font-size:17px;word-break:break-word}
+.meta{color:var(--mut);font-size:13px;margin-top:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.notes{color:#d7dcff;font-size:14px;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+.pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.p-high{background:rgba(255,92,108,.25);color:#ffb3ba}
+.p-med{background:rgba(255,176,32,.25);color:#ffd98a}
+.p-low{background:rgba(46,230,168,.22);color:#9ff5d4}
+.cat{background:rgba(124,92,255,.3);color:#d3c6ff}
+.late{background:rgba(255,92,108,.35);color:#fff}
+.acts{display:flex;gap:6px;flex:0 0 auto}
+.acts button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);
+ background:rgba(255,255,255,.08);color:#fff;font-size:17px;cursor:pointer;transition:.15s}
+.acts button:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.acts button:active{transform:scale(.9)}
+.empty{text-align:center;padding:44px 16px;color:var(--mut)}
+.empty .big{font-size:58px;animation:float 4s ease-in-out infinite}
+.empty p{font-size:16px;margin:10px 0 0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media(max-width:700px){.week{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto;padding-bottom:6px}}
+.day{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:16px;
+ padding:10px 6px;min-height:118px;text-align:center}
+.day.today{border-color:var(--acc2);background:rgba(0,212,255,.14);box-shadow:0 0 0 2px rgba(0,212,255,.35)}
+.day .dn{font-size:12px;color:var(--mut);font-weight:700}
+.day .dd{font-size:20px;font-weight:900;margin:3px 0 7px}
+.day .dt{font-size:11px;background:rgba(124,92,255,.4);border-radius:8px;padding:3px 5px;
+ margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.day .dt.done{background:rgba(46,230,168,.35);text-decoration:line-through}
+.day .none{color:rgba(255,255,255,.35);font-size:18px}
+.toast{position:fixed;bottom:24px;right:50%;transform:translate(50%,90px);z-index:50;
+ background:linear-gradient(90deg,var(--acc),var(--pink));color:#fff;font-weight:800;
+ padding:14px 26px;border-radius:99px;box-shadow:0 16px 40px rgba(0,0,0,.45);
+ transition:transform .45s cubic-bezier(.2,.9,.3,1.3);font-size:16px;pointer-events:none;
+ max-width:92vw;text-align:center}
+.toast.show{transform:translate(50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+ <header>
+  <div>
+   <h1>برنامه‌ریز من ✨</h1>
+   <div class="sub" id="todayLine"></div>
+  </div>
+  <button class="iconbtn" id="muteBtn" title="صدا" aria-label="صدا">🔊</button>
+ </header>
+
+ <div class="stats">
+  <div class="card stat"><div class="n" id="stAll">۰</div><div class="l">همه کارها</div></div>
+  <div class="card stat"><div class="n" id="stToday">۰</div><div class="l">کار امروز</div></div>
+  <div class="card stat"><div class="n" id="stDone">۰</div><div class="l">انجام‌شده ✅</div></div>
+  <div class="card stat"><div class="n" id="stLeft">۰</div><div class="l">باقی‌مانده</div></div>
+ </div>
+
+ <div class="grid">
+  <section class="card">
+   <h2 id="formTitle">➕ کار جدید</h2>
+   <label for="fTitle">عنوان کار</label>
+   <input id="fTitle" type="text" placeholder="مثلاً: ضبط ویدیو، تمرین ریاضی، خرید..." autocomplete="off">
+   <div class="row2">
+    <div><label for="fDate">تاریخ</label><input id="fDate" type="date"></div>
+    <div><label for="fTime">ساعت</label><input id="fTime" type="time"></div>
+   </div>
+   <div class="row2">
+    <div><label for="fPri">اولویت</label>
+     <select id="fPri">
+      <option value="high">🔴 مهم</option>
+      <option value="med" selected>🟡 متوسط</option>
+      <option value="low">🟢 کم</option>
+     </select></div>
+    <div><label for="fCat">دسته‌بندی</label>
+     <select id="fCat">
+      <option value="شخصی">🏠 شخصی</option>
+      <option value="کار">💼 کار</option>
+      <option value="درس">📚 درس</option>
+      <option value="ویدیو">🎬 ویدیو</option>
+      <option value="خرید">🛒 خرید</option>
+      <option value="سلامتی">💪 سلامتی</option>
+      <option value="دیگر">✨ دیگر</option>
+     </select></div>
+   </div>
+   <label for="fNotes">یادداشت</label>
+   <textarea id="fNotes" placeholder="توضیح اضافه... (اختیاری)"></textarea>
+   <button class="btn" id="saveBtn">افزودن کار 🚀</button>
+   <button class="btn ghost" id="cancelEdit" style="display:none">لغو ویرایش</button>
+  </section>
+
+  <section class="card">
+   <h2>🎯 پیشرفت امروز</h2>
+   <div class="ringbox">
+    <div class="ring">
+     <svg width="118" height="118">
+      <circle cx="59" cy="59" r="50" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12"/>
+      <circle id="ringFg" cx="59" cy="59" r="50" fill="none" stroke="url(#grad)" stroke-width="12"
+       stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"
+       style="transition:stroke-dashoffset .7s cubic-bezier(.2,.9,.3,1.2)"/>
+      <defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+       <stop offset="0%" stop-color="#7c5cff"/><stop offset="55%" stop-color="#00d4ff"/>
+       <stop offset="100%" stop-color="#2ee6a8"/></linearGradient></defs>
+     </svg>
+     <div class="pct" id="ringPct">۰٪</div>
+    </div>
+    <div style="flex:1">
+     <div id="ringText" style="font-weight:700;font-size:16px">هنوز کاری برای امروز نداری</div>
+     <div class="bar"><i id="barFill"></i></div>
+     <div class="sub" id="ringSub"></div>
+    </div>
+   </div>
+   <h2 style="margin-top:26px">🗓️ هفته‌ی من</h2>
+   <div class="week" id="week"></div>
+  </section>
+ </div>
+
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="🔍 جستجو در کارها...">
+  <select id="filterCat">
+   <option value="">همه دسته‌ها</option>
+   <option value="شخصی">🏠 شخصی</option><option value="کار">💼 کار</option>
+   <option value="درس">📚 درس</option><option value="ویدیو">🎬 ویدیو</option>
+   <option value="خرید">🛒 خرید</option><option value="سلامتی">💪 سلامتی</option>
+   <option value="دیگر">✨ دیگر</option>
+  </select>
+ </div>
+
+ <div class="tabs" id="tabs">
+  <button class="tab on" data-tab="all">همه</button>
+  <button class="tab" data-tab="today">امروز</button>
+  <button class="tab" data-tab="upcoming">پیش‌رو</button>
+  <button class="tab" data-tab="done">انجام‌شده</button>
+ </div>
+
+ <main id="list"></main>
+ <footer>برنامه‌ات همین‌جا توی مرورگرت ذخیره می‌شه 💾</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fa=n=>Number(n).toLocaleString('fa-IR');
+const faNum=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const LS='planner_tasks_v1', LS_MUTE='planner_muted';
+let tasks=[];
+try{tasks=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){tasks=[]}
+let muted=localStorage.getItem(LS_MUTE)==='1';
+let tab='all', editId=null;
+
+/* ---------- sound (WebAudio, no files) ---------- */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+ if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,dur,type,vol){
+ if(muted)return;const c=ac();if(!c)return;
+ const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;
+ o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+ g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(vol||0.16,t+0.015);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+0.05);
+}
+const sClick =()=>tone(660,0,.09,'triangle',.10);
+const sAdd   =()=>{tone(523,0,.14,'triangle',.15);tone(784,.09,.16,'triangle',.15);tone(1046,.18,.22,'triangle',.15)};
+const sDone  =()=>{tone(784,0,.14,'sine',.16);tone(988,.1,.14,'sine',.16);tone(1318,.2,.3,'sine',.17)};
+const sDel   =()=>{tone(392,0,.16,'sawtooth',.06);tone(262,.1,.24,'sawtooth',.06)};
+const sFanfare=()=>{[523,659,784,1046,1318,1568].forEach((f,i)=>tone(f,i*.11,.34,'triangle',.16))};
+
+/* ---------- dates ---------- */
+const iso=d=>{const p=n=>String(n).padStart(2,'0');
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+const todayISO=()=>iso(new Date());
+function faDate(isoStr){
+ const d=new Date(isoStr+'T12:00:00');
+ try{return new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(d)}
+ catch(e){return faNum(isoStr)}
+}
+function faDateShort(isoStr){
+ const d=new Date(isoStr+'T12:00:00');
+ try{return new Intl.DateTimeFormat('fa-IR',{day:'numeric',month:'long'}).format(d)}
+ catch(e){return faNum(isoStr)}
+}
+const dayName=d=>{try{return new Intl.DateTimeFormat('fa-IR',{weekday:'short'}).format(d)}catch(e){return ''}};
+const dayNum=d=>{try{return new Intl.DateTimeFormat('fa-IR',{day:'numeric'}).format(d)}catch(e){return fa(d.getDate())}};
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRI={high:['🔴 مهم','p-high'],med:['🟡 متوسط','p-med'],low:['🟢 کم','p-low']};
+const CATI={'شخصی':'🏠','کار':'💼','درس':'📚','ویدیو':'🎬','خرید':'🛒','سلامتی':'💪','دیگر':'✨'};
+function save(){try{localStorage.setItem(LS,JSON.stringify(tasks))}catch(e){}}
+let toastT=null;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');
+ clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ---------- confetti ---------- */
+function confetti(){
+ const cv=$('confetti'),ctx=cv.getContext('2d');
+ cv.width=innerWidth;cv.height=innerHeight;
+ const cols=['#7c5cff','#00d4ff','#ff5ca8','#2ee6a8','#ffb020','#ffffff'];
+ const ps=Array.from({length:160},()=>({
+  x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.35,
+  w:6+Math.random()*8,h:8+Math.random()*10,
+  vy:2.4+Math.random()*3.6,vx:-1.6+Math.random()*3.2,
+  r:Math.random()*Math.PI,vr:-.12+Math.random()*.24,
+  c:cols[Math.floor(Math.random()*cols.length)]}));
+ const t0=performance.now();
+ (function frame(now){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  let alive=false;
+  for(const p of ps){
+   p.y+=p.vy;p.x+=p.vx+Math.sin((now/300)+p.r)*1.2;p.r+=p.vr;
+   if(p.y<cv.height+30)alive=true;
+   ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+   ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+  }
+  if(alive&&now-t0<5200)requestAnimationFrame(frame);
+  else ctx.clearRect(0,0,cv.width,cv.height);
+ })(t0);
+}
+
+/* ---------- render ---------- */
+function sorted(list){
+ const pw={high:0,med:1,low:2};
+ return [...list].sort((a,b)=>
+  (a.date||'9999').localeCompare(b.date||'9999')||
+  (a.time||'99:99').localeCompare(b.time||'99:99')||
+  pw[a.pri]-pw[b.pri]||a.created-b.created);
+}
+function taskHTML(t){
+ const late=!t.done&&t.date&&t.date<todayISO();
+ const meta=[];
+ if(t.date)meta.push('📅 '+esc(faDateShort(t.date)));
+ if(t.time)meta.push('🕐 '+faNum(t.time));
+ meta.push('<span class="pill '+PRI[t.pri][1]+'">'+PRI[t.pri][0]+'</span>');
+ meta.push('<span class="pill cat">'+(CATI[t.cat]||'✨')+' '+esc(t.cat)+'</span>');
+ if(late)meta.push('<span class="pill late">⏰ عقب افتاده</span>');
+ return '<div class="task'+(t.done?' done':'')+'" data-id="'+t.id+'">'
+  +'<button class="check'+(t.done?' on':'')+'" data-act="toggle" aria-label="انجام شد">'+(t.done?'✓':'')+'</button>'
+  +'<div class="tbody"><div class="t">'+esc(t.title)+'</div>'
+  +'<div class="meta">'+meta.join('<span>•</span>')+'</div>'
+  +(t.notes?'<div class="notes">'+esc(t.notes)+'</div>':'')
+  +'</div><div class="acts">'
+  +'<button data-act="edit" title="ویرایش">✏️</button>'
+  +'<button data-act="del" title="حذف">🗑️</button>'
+  +'</div></div>';
+}
+function groupHTML(title,icon,list){
+ if(!list.length)return '';
+ return '<section class="group"><h3>'+icon+' '+title
+  +' <span class="cnt">'+fa(list.length)+'</span></h3>'
+  +sorted(list).map(taskHTML).join('')+'</section>';
+}
+function render(){
+ const q=$('search').value.trim(), fc=$('filterCat').value, td=todayISO();
+ const vis=tasks.filter(t=>(!fc||t.cat===fc)&&
+  (!q||(t.title+' '+(t.notes||'')).includes(q)));
+ const gToday=vis.filter(t=>!t.done&&t.date===td);
+ const gLate =vis.filter(t=>!t.done&&t.date&&t.date<td);
+ const gUp   =vis.filter(t=>!t.done&&(!t.date||t.date>td));
+ const gDone =vis.filter(t=>t.done);
+ let html='';
+ if(tab==='all')html=groupHTML('عقب‌افتاده','⏰',gLate)+groupHTML('امروز','🌞',gToday)
+   +groupHTML('پیش‌رو','🔮',gUp)+groupHTML('انجام‌شده','✅',gDone);
+ else if(tab==='today')html=groupHTML('عقب‌افتاده','⏰',gLate)+groupHTML('امروز','🌞',gToday);
+ else if(tab==='upcoming')html=groupHTML('پیش‌رو','🔮',gUp);
+ else html=groupHTML('انجام‌شده','✅',gDone);
+ if(!html){
+  html='<div class="card empty"><div class="big">🌈</div><p>'
+   +(tasks.length?'چیزی با این جستجو پیدا نشد 🔍'
+     :'هنوز هیچ کاری نداری!<br>اولین کارت رو بالا اضافه کن 🚀')
+   +'</p></div>';
+ }
+ $('list').innerHTML=html;
+
+ /* stats + ring (today) */
+ const tAll=tasks.filter(t=>t.date===td);
+ const tDone=tAll.filter(t=>t.done).length;
+ $('stAll').textContent=fa(tasks.length);
+ $('stToday').textContent=fa(tAll.length);
+ $('stDone').textContent=fa(tasks.filter(t=>t.done).length);
+ $('stLeft').textContent=fa(tasks.filter(t=>!t.done).length);
+ const pct=tAll.length?Math.round(tDone/tAll.length*100):0;
+ $('ringPct').textContent=fa(pct)+'٪';
+ $('ringFg').style.strokeDashoffset=(314.16*(1-pct/100)).toFixed(1);
+ $('barFill').style.width=pct+'%';
+ $('ringText').textContent=!tAll.length?'هنوز کاری برای امروز نداری 🌤️'
+  :pct===100?'آفرین! همه کارهای امروز تموم شد 🎉'
+  :pct>=50?'نصف راه رو رفتی، ادامه بده 💪'
+  :'شروع کن، تو می‌تونی 🔥';
+ $('ringSub').textContent=tAll.length
+  ?fa(tDone)+' از '+fa(tAll.length)+' کار امروز انجام شده':'';
+
+ /* week view: Saturday..Friday of current week */
+ const now=new Date();now.setHours(12,0,0,0);
+ const start=new Date(now);start.setDate(now.getDate()-((now.getDay()+1)%7));
+ let w='';
+ for(let i=0;i<7;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);
+  const key=iso(d), dayTasks=sorted(tasks.filter(t=>t.date===key));
+  w+='<div class="day'+(key===td?' today':'')+'"><div class="dn">'+esc(dayName(d))+'</div>'
+   +'<div class="dd">'+esc(dayNum(d))+'</div>'
+   +(dayTasks.length
+     ?dayTasks.slice(0,3).map(t=>'<div class="dt'+(t.done?' done':'')+'" title="'+esc(t.title)+'">'+esc(t.title)+'</div>').join('')
+      +(dayTasks.length>3?'<div class="dt">+'+fa(dayTasks.length-3)+' کار دیگه</div>':'')
+     :'<div class="none">·</div>')
+   +'</div>';
+ }
+ $('week').innerHTML=w;
+}
+
+/* ---------- actions ---------- */
+function resetForm(){
+ editId=null;$('fTitle').value='';$('fNotes').value='';$('fTime').value='';
+ $('fDate').value=todayISO();$('fPri').value='med';$('fCat').value='شخصی';
+ $('formTitle').textContent='➕ کار جدید';
+ $('saveBtn').textContent='افزودن کار 🚀';
+ $('cancelEdit').style.display='none';
+}
+function submit(){
+ const title=$('fTitle').value.trim();
+ if(!title){toast('اول عنوان کار رو بنویس ✍️');$('fTitle').focus();tone(220,0,.18,'sawtooth',.06);return}
+ const data={title,date:$('fDate').value||todayISO(),time:$('fTime').value,
+  pri:$('fPri').value,cat:$('fCat').value,notes:$('fNotes').value.trim()};
+ if(editId){
+  const t=tasks.find(x=>x.id===editId);
+  if(t)Object.assign(t,data);
+  sAdd();toast('کار ویرایش شد ✏️✅');
+ }else{
+  tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+   done:false,created:Date.now(),...data});
+  sAdd();toast('کار اضافه شد 🚀');
+ }
+ save();resetForm();render();
+}
+$('saveBtn').addEventListener('click',submit);
+$('fTitle').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+$('cancelEdit').addEventListener('click',()=>{sClick();resetForm()});
+
+$('list').addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-act]');if(!btn)return;
+ const id=btn.closest('.task').dataset.id;
+ const t=tasks.find(x=>x.id===id);if(!t)return;
+ const act=btn.dataset.act;
+ if(act==='toggle'){
+  t.done=!t.done;save();render();
+  if(t.done){
+   const td=todayISO(), tAll=tasks.filter(x=>x.date===td);
+   if(tAll.length&&tAll.every(x=>x.done)){
+    sFanfare();confetti();toast('🎉 همه کارهای امروز تموم شد، آفرین!');
+   }else{sDone();toast('انجام شد، آفرین ✅')}
+  }else sClick();
+ }else if(act==='del'){
+  tasks=tasks.filter(x=>x.id!==id);
+  if(editId===id)resetForm();
+  save();render();sDel();toast('کار حذف شد 🗑️');
+ }else if(act==='edit'){
+  editId=id;
+  $('fTitle').value=t.title;$('fDate').value=t.date||todayISO();
+  $('fTime').value=t.time||'';$('fPri').value=t.pri;$('fCat').value=t.cat;
+  $('fNotes').value=t.notes||'';
+  $('formTitle').textContent='✏️ ویرایش کار';
+  $('saveBtn').textContent='ذخیره تغییرات 💾';
+  $('cancelEdit').style.display='block';
+  sClick();window.scrollTo({top:0,behavior:'smooth'});$('fTitle').focus();
+ }
+});
+$('tabs').addEventListener('click',e=>{
+ const b=e.target.closest('.tab');if(!b)return;
+ tab=b.dataset.tab;
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+ sClick();render();
+});
+$('search').addEventListener('input',render);
+$('filterCat').addEventListener('change',()=>{sClick();render()});
+function paintMute(){$('muteBtn').textContent=muted?'🔇':'🔊'}
+$('muteBtn').addEventListener('click',()=>{
+ muted=!muted;try{localStorage.setItem(LS_MUTE,muted?'1':'0')}catch(e){}
+ paintMute();if(!muted)sClick();
+ toast(muted?'صدا قطع شد 🔇':'صدا وصل شد 🔊');
+});
+
+/* ---------- init ---------- */
+$('todayLine').textContent='امروز '+faDate(todayISO())+' 🌞';
+$('fDate').value=todayISO();
+paintMute();render();
+</script>
+</body>
+</html>
